@@ -1,0 +1,32 @@
+{% extends "katalog/base.html" %}
+
+{% block title %}Seznam hudebníků{% endblock %}
+
+{% block content %}
+<h2>Seznam hudebníků</h2>
+
+<p><a href="{% url 'hudebnik_novy' %}">Přidat hudebníka</a></p>
+
+{% if hudebnici %}
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Jméno</th>
+                <th>Žánr</th>
+                <th>Počet písní</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for hudebnik in hudebnici %}
+                <tr>
+                    <td><a href="{% url 'hudebnik_detail' hudebnik.pk %}">{{ hudebnik.jmeno }}</a></td>
+                    <td>{{ hudebnik.zanr }}</td>
+                    <td>{{ hudebnik.pocet_pisni }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Zatím nejsou zadáni žádní hudebníci.</p>
+{% endif %}
+{% endblock %}
