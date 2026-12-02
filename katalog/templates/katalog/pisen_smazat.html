@@ -5,7 +5,7 @@
 {% block content %}
 <h2>Smazat píseň</h2>
 
-<p>Opravdu smazat píseň {{ pisen.nazev }} (hudebník {{ hudebnik.jmeno }})?</p>
+<p>Opravdu smazat píseň: {{ pisen.nazev }} (hudebník {{ hudebnik.jmeno }})?</p>
 
 <form method="post">
     {% csrf_token %}
